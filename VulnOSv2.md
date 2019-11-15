@@ -1,6 +1,6 @@
-I am still working on this. Some content will be here soon.
+## Machine
 
-The machine can be found at [VulnOSv2](https://www.vulnhub.com/entry/vulnos-2,147/)
+The machine can be found at [VulnHub](https://www.vulnhub.com/entry/vulnos-2,147/)
 
 **Pwned** - flag can be found in [flags.txt](https://github.com/CosmicBear/CaptureTheFlag/blob/master/Machines/VulnOSv2/flags.txt)
 
