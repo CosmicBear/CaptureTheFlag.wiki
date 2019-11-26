@@ -82,14 +82,14 @@ Now that we have some credentials, let us try use them in the login form. It wor
 
 Now we can start try uploading files. Starting be uploading an image. It gives us a "Success" message but no visual display or information about the location.
 
-[File upload image]
+![image](https://user-images.githubusercontent.com/43524744/69657850-633a2c00-107b-11ea-9dfc-f5e7e1bee262.png)
 
 Let us try the /uploaded_files from earlier. It is still blank. But what about providing the file name.
 
-[uploaded file image]
+![image](https://user-images.githubusercontent.com/43524744/69657884-71884800-107b-11ea-80b4-acc2c3dcb860.png)
 
 We now see the picture uploaded. Now let us try the same process but with a simple .php script (can be found [here](https://github.com/CosmicBear/CaptureTheFlag/blob/master/Machines/JIS-CTF-VulnUpload/Samples/check_version.php))
 
-[php script image]
+![image](https://user-images.githubusercontent.com/43524744/69657931-82d15480-107b-11ea-9d5b-f29b9e745ee3.png)
 
 It works and give us the OS version. This means it is vulnerable.
