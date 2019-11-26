@@ -147,6 +147,6 @@ Reading the file gives us technawi's credentials as well as the 4th flag.
 
 Based on the hint found in hint.txt, we need to use the user technawi's credentials to read the last flag. Going back to our Nmap scan, we remember that SSH is open on port 22. Let us connect to it using the user technawi.
 
-[ssh connect image]
+![image](https://user-images.githubusercontent.com/43524744/69671682-d604d080-1096-11ea-84a9-1ff656254184.png)
 
 Now we just need to read the flag.txt file located in /var/www/html/ folder. Then we got the 5th and last flag.
