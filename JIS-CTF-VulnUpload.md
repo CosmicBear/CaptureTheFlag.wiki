@@ -54,7 +54,7 @@ Interesting - we see that robot.txt file is found and there is some admin area a
 
 <br>
 
-### Manual web browsing
+### Web Application Content Enumeration - Manual Browsing
 
 When dealing with a web app, it is always a good idea to enumerate it manually by browsing around - starting by looking at the robot.txt file.
 
