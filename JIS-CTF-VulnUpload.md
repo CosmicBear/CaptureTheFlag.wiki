@@ -113,3 +113,19 @@ Lastly, we upload the payload and trigger it by accessing it through the url.
 And now we see the exploit works - giving us a reverse meterpreter shell (meterpreter session)
 
 ![image](https://user-images.githubusercontent.com/43524744/69661058-f5453300-1081-11ea-831a-d8cd8f031380.png)
+
+<br>
+
+### File System Enumeration - Find Specific File
+
+After looking around in the /var/www/html/ folder, we find a file named hint.txt. Displaying the content gives us - no surprise - a hint and the 3rd flag.
+
+[hit image]
+
+So we need to find a hidden file to obtain the user technawi's credentials. Therefore, we drop into a shell (from our meterpreter session), change directory to /etc and runs a recursive search for the username _technawi_.
+
+[search image]
+
+Looking through the files, we find a interesting file named credentials.txt. Reading the file gives us technawi's credentials as well as the 4th flag.
+
+[show file content image]
