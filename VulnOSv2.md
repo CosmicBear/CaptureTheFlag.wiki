@@ -71,3 +71,38 @@ After logging in, we see a list of some files and the logo of OpenDocMan.
 
 ### Vulnerability Identification - OpenDocMan
 
+This logo of OpenDocMan we found might be interesting - both because of the way it was placed and the fact that is gave us the version of OpenDocMan. Therefore, we make a quick search for any known vulnerabilities using Searchsploit.
+
+[searchsploit image]
+
+We see that there might be multiple vulnerabilities for this version. Let us take a closer look.
+
+[searchsploit detailed image]
+
+By reading the file, we can see that there should exist a SQL Injection (SQLI) vulnerability named CVE-2014-1945 as well as how we potentially can exploit it.
+
+<br>
+
+### Attack and Exploit - SQL Injection (SQLI) and Database Enumeration
+
+Based on the potential vulnerability we found, we now try to exploit it and enumerate the database using sqlmap.
+
+[sqlmap command image]
+
+[sqlmap result image]
+
+Now that we got the database name, we can start enumeration further - first tables
+
+[sqlmap command image]
+
+[sqlmap result image]
+
+and then columns
+
+[sqlmap command image]
+
+[sqlmap result image]
+
+Now we can dump the data from the odm_user table
+
+[dump data image]
