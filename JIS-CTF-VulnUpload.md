@@ -52,6 +52,8 @@ When discovering port 80 is open, we can run a Nikto scan to hopefully get some 
 
 Interesting - we see that robot.txt file is found and there is some admin area and file upload area.
 
+<br>
+
 ### Manual web browsing
 
 When dealing with a web app, it is always a good idea to enumerate it manually by browsing around - starting by looking at the robot.txt file.
@@ -72,3 +74,22 @@ Not very useful but let us check the source code. It reveals the 2nd flag as wel
 
 ![image](https://user-images.githubusercontent.com/43524744/69656277-8c0cf200-1078-11ea-811a-78c7a45c4043.png)
 
+<br>
+
+### Web Application Functionality Enumeration - Uploading Files
+
+Now that we have some credentials, let us try use them in the login form. It worked.
+
+Now we can start try uploading files. Starting be uploading an image. It gives us a "Success" message but no visual display or information about the location.
+
+[File upload image]
+
+Let us try the /uploaded_files from earlier. It is still blank. But what about providing the file name.
+
+[uploaded file image]
+
+We now see the picture uploaded. Now let us try the same process but with a simple .php script (can be found [here](https://github.com/CosmicBear/CaptureTheFlag/blob/master/Machines/JIS-CTF-VulnUpload/Samples/check_version.php))
+
+[php script image]
+
+It works and give us the OS version. This means it is vulnerable.
