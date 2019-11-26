@@ -73,11 +73,11 @@ After logging in, we see a list of some files and the logo of OpenDocMan.
 
 This logo of OpenDocMan we found might be interesting - both because of the way it was placed and the fact that is gave us the version of OpenDocMan. Therefore, we make a quick search for any known vulnerabilities using Searchsploit.
 
-[searchsploit image]
+![image](https://user-images.githubusercontent.com/43524744/69674674-444c9180-109d-11ea-8c45-52ce05404846.png)
 
 We see that there might be multiple vulnerabilities for this version. Let us take a closer look.
 
-[searchsploit detailed image]
+![image](https://user-images.githubusercontent.com/43524744/69674701-52021700-109d-11ea-9171-702c34f02027.png)
 
 By reading the file, we can see that there should exist a SQL Injection (SQLI) vulnerability named CVE-2014-1945 as well as how we potentially can exploit it.
 
@@ -87,22 +87,26 @@ By reading the file, we can see that there should exist a SQL Injection (SQLI) v
 
 Based on the potential vulnerability we found, we now try to exploit it and enumerate the database using sqlmap.
 
-[sqlmap command image]
+![image](https://user-images.githubusercontent.com/43524744/69674731-647c5080-109d-11ea-91c5-4c5db5c8adeb.png)
 
-[sqlmap result image]
+![image](https://user-images.githubusercontent.com/43524744/69674761-70681280-109d-11ea-9147-50aa789f873c.png)
 
 Now that we got the database name, we can start enumeration further - first tables
 
-[sqlmap command image]
+![image](https://user-images.githubusercontent.com/43524744/69674792-81188880-109d-11ea-9bfb-db8e3d6eecfd.png)
 
-[sqlmap result image]
+![image](https://user-images.githubusercontent.com/43524744/69674806-8a095a00-109d-11ea-940f-4a8f431fb7e9.png)
 
 and then columns
 
-[sqlmap command image]
+![image](https://user-images.githubusercontent.com/43524744/69674820-968db280-109d-11ea-9d81-3d74dcce1f16.png)
 
-[sqlmap result image]
+![image](https://user-images.githubusercontent.com/43524744/69674836-a0afb100-109d-11ea-9cc2-2a820b9bca53.png)
 
 Now we can dump the data from the odm_user table
 
-[dump data image]
+![image](https://user-images.githubusercontent.com/43524744/69674868-b0c79080-109d-11ea-9e72-2fca82395c77.png)
+
+![image](https://user-images.githubusercontent.com/43524744/69674890-bb822580-109d-11ea-9962-5cd877a76a1b.png)
+
+This gives us webmin's password. The password is hashed though, so we need to crack it.
