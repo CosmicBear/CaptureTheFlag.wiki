@@ -98,18 +98,18 @@ It works and give us the OS version. This means it is vulnerable.
 
 ### Attack and Exploit - Local File Inclusion (LFI)
 
-Now that we found a vulnerability - let us exploit it to get a reverse meterpreter shell. Starting by generating the payload using msfvenom as a .php file.
+Now that we found a vulnerability - let us exploit it to get a reverse meterpreter shell. Starting by generating the payload as a .php file using msfvenom.
 
-[msfvenom image]
+![image](https://user-images.githubusercontent.com/43524744/69660969-b911d280-1081-11ea-98f1-6f0ad39e24ea.png)
 
 Now we want to setup our listener in Metasploit.
 
-[msfconsole image]
+![image](https://user-images.githubusercontent.com/43524744/69661016-dba3eb80-1081-11ea-80cd-ec96655e169e.png)
 
 Lastly, we upload the payload and trigger it by accessing it through the url.
 
-[php execute image]
+![image](https://user-images.githubusercontent.com/43524744/69661036-e8c0da80-1081-11ea-89d1-5ceddc52550a.png)
 
 And now we see the exploit works - giving us a reverse meterpreter shell (meterpreter session)
 
-[meterpreter session image]
+![image](https://user-images.githubusercontent.com/43524744/69661058-f5453300-1081-11ea-831a-d8cd8f031380.png)
