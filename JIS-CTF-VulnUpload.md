@@ -1,5 +1,5 @@
 ## Machine
-Explanation will come soon. Alternative check out the notes.
+
 The machine can be found at [VulnHub](https://www.vulnhub.com/entry/jis-ctf-vulnupload,228/)
 
 **Pwned** - flags can be found in [flags.txt](https://github.com/CosmicBear/CaptureTheFlag/blob/master/Machines/JIS-CTF-VulnUpload/flags.txt)
@@ -13,20 +13,41 @@ The first step is as always to identify your target. Use your favourite tool/met
 
 ### Information Gathering - Initial Scans
 
-As always, starting with a Nmap scan and outputting the result to a file quick reuse.
+As always, starting with a Nmap scan and outputting the result to a file for quick review later.
 
-[Nmap scan image]
+![image](https://user-images.githubusercontent.com/43524744/69656006-04bf7e80-1078-11ea-8692-24fa5a792b08.png)
 
 ```
-[nmap result]
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 7.2p2 Ubuntu 4ubuntu2.8 (Ubuntu Linux; protocol 2.0)
+80/tcp open  http    Apache httpd 2.4.18 ((Ubuntu))
+MAC Address: 98:01:A7:9B:37:67 (Apple)
+Device type: general purpose
+Running: Linux 3.X|4.X
+OS CPE: cpe:/o:linux:linux_kernel:3 cpe:/o:linux:linux_kernel:4
+OS details: Linux 3.2 - 4.9
+Network Distance: 1 hop
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
 
 When discovering port 80 is open, we can run a Nikto scan to hopefully get some useful information.
 
-[Nikto scan image]
+![image](https://user-images.githubusercontent.com/43524744/69656084-35071d00-1078-11ea-9bdb-5551bc7ef77f.png)
 
 ```
-[nikto result]
++ GET Cookie PHPSESSID created without the httponly flag
++ GET The anti-clickjacking X-Frame-Options header is not present.
++ GET The X-XSS-Protection header is not defined. This header can hint to the user agent to protect against some forms of XSS
++ GET The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type
++ GET Entry '/admin_area/' in robots.txt returned a non-forbidden or redirect HTTP code (200)
++ GET Entry '/uploaded_files/' in robots.txt returned a non-forbidden or redirect HTTP code (200)
++ GET Entry '/flag/' in robots.txt returned a non-forbidden or redirect HTTP code (200)
++ GET "robots.txt" contains 8 entries which should be manually viewed.
++ HEAD Apache/2.4.18 appears to be outdated (current is at least Apache/2.4.37). Apache 2.2.34 is the EOL for the 2.x branch.
++ OSVDB-3268: GET /css/: Directory indexing found.
++ OSVDB-3092: GET /css/: This might be interesting...
++ OSVDB-3233: GET /icons/README: Apache default file found.
++ GET /login.php: Admin login page/section found.
 ```
 
 Interesting - we see that robot.txt file is found and there is some admin area and file upload area.
@@ -35,19 +56,19 @@ Interesting - we see that robot.txt file is found and there is some admin area a
 
 When dealing with a web app, it is always a good idea to enumerate it manually by browsing around - starting by looking at the robot.txt file.
 
-[Robot.txt image]
+![image](https://user-images.githubusercontent.com/43524744/69656162-5405af00-1078-11ea-88b8-78dde6ca6961.png)
 
 We see a flag page. Since this is a CTF, why not start there? Now we found the first flag.
 
-[Flag image]
+![image](https://user-images.githubusercontent.com/43524744/69656204-6bdd3300-1078-11ea-9343-6c5059dbd141.png)
 
 Now checking the uploaded_files page. Is is just blank - so no files pre-uploaded.
 
 Now checking the admin_area page.
 
-[Admin page image]
+![image](https://user-images.githubusercontent.com/43524744/69656240-7bf51280-1078-11ea-9cac-6f2298697afa.png)
 
 Not very useful but let us check the source code. It reveals the 2nd flag as well as some very interesting credentials.
 
-[Admin page source code image]
+![image](https://user-images.githubusercontent.com/43524744/69656277-8c0cf200-1078-11ea-811a-78c7a45c4043.png)
 
