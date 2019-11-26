@@ -120,12 +120,14 @@ And now we see the exploit works - giving us a reverse meterpreter shell (meterp
 
 After looking around in the /var/www/html/ folder, we find a file named hint.txt. Displaying the content gives us - no surprise - a hint and the 3rd flag.
 
-[hit image]
+![image](https://user-images.githubusercontent.com/43524744/69670620-9937da00-1094-11ea-80fc-eaa941265267.png)
 
 So we need to find a hidden file to obtain the user technawi's credentials. Therefore, we drop into a shell (from our meterpreter session), change directory to /etc and runs a recursive search for the username _technawi_.
 
-[search image]
+![image](https://user-images.githubusercontent.com/43524744/69670654-a8b72300-1094-11ea-9da4-cfdf01933616.png)
 
-Looking through the files, we find a interesting file named credentials.txt. Reading the file gives us technawi's credentials as well as the 4th flag.
+Looking through the files, we find a interesting file named credentials.txt.
 
-[show file content image]
+![image](https://user-images.githubusercontent.com/43524744/69670678-b5d41200-1094-11ea-816c-e57224d1098b.png)
+
+Reading the file gives us technawi's credentials as well as the 4th flag.
