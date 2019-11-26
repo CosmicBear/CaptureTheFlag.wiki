@@ -4,6 +4,15 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/jis-ctf-vuln
 
 **Pwned** - flags can be found in [flags.txt](https://github.com/CosmicBear/CaptureTheFlag/blob/master/Machines/JIS-CTF-VulnUpload/flags.txt)
 
+### Phases
+
+[Information Gathering - Initial Scans](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#information-gathering---initial-scans)  
+[Web Application Content Enumeration - Manual Browsing](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#web-application-content-enumeration---manual-browsing)  
+[Web Application Functionality Enumeration - Uploading Files](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#web-application-functionality-enumeration---uploading-files)  
+[Attack and Exploit - Local File Inclusion (LFI)](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#attack-and-exploit---local-file-inclusion-lfi)  
+[File System Enumeration - Find Specific File](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#file-system-enumeration---find-specific-file)  
+[File System Enumeration - Find the Last Flag](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#file-system-enumeration---find-the-last-flag)
+
 ## Let the hacking begin
 
 > "Be sure you positively identify your target before you pull the trigger." - Tom Flynn <br><br>
@@ -131,3 +140,13 @@ Looking through the files, we find a interesting file named credentials.txt.
 ![image](https://user-images.githubusercontent.com/43524744/69670678-b5d41200-1094-11ea-816c-e57224d1098b.png)
 
 Reading the file gives us technawi's credentials as well as the 4th flag.
+
+<br>
+
+### File System Enumeration - Find the Last Flag
+
+Based on the hint found in hint.txt, we need to use the user technawi's credentials to read the last flag. Going back to our Nmap scan, we remember that SSH is open on port 22. Let us connect to it using the user technawi.
+
+[ssh connect image]
+
+Now we just need to read the flag.txt file located in /var/www/html/ folder. Then we got the 5th and last flag.
