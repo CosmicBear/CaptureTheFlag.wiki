@@ -4,6 +4,13 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/vulnos-2,147
 
 **Pwned** - flag can be found in [flags.txt](https://github.com/CosmicBear/CaptureTheFlag/blob/master/Machines/VulnOSv2/flags.txt)
 
+### Phases
+
+[Information Gathering - Initial Scans](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#information-gathering---initial-scans)  
+[Web Application Content Enumeration - Manual Browsing](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#web-application-content-enumeration---manual-browsing)  
+[Vulnerability Identification - OpenDocMan](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#vulnerability-identification---opendocman)  
+[Attack and Exploit - SQL Injection (SQLI) and Database Enumeration](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#attack-and-exploit---sql-injection-sqli-and-database-enumeration)
+
 ## Let the hacking begin
 
 > "Be sure you positively identify your target before you pull the trigger." - Tom Flynn <br><br>
