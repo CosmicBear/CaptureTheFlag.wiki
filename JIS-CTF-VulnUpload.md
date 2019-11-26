@@ -93,3 +93,23 @@ We now see the picture uploaded. Now let us try the same process but with a simp
 ![image](https://user-images.githubusercontent.com/43524744/69657931-82d15480-107b-11ea-9d5b-f29b9e745ee3.png)
 
 It works and give us the OS version. This means it is vulnerable.
+
+<br>
+
+### Attack and Exploit - Local File Inclusion (LFI)
+
+Now that we found a vulnerability - let us exploit it to get a reverse meterpreter shell. Starting by generating the payload using msfvenom as a .php file.
+
+[msfvenom image]
+
+Now we want to setup our listener in Metasploit.
+
+[msfconsole image]
+
+Lastly, we upload the payload and trigger it by accessing it through the url.
+
+[php execute image]
+
+And now we see the exploit works - giving us a reverse meterpreter shell (meterpreter session)
+
+[meterpreter session image]
