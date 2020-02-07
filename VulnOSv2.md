@@ -125,7 +125,7 @@ This gives us webmin's password. The password is hashed though, so we need to cr
 
 ### Attack and Exploit - Crack Password Hash
 
-First we need to found out which type of hash we are dealing with. Therefore, we use the tool _hash-identifier_.
+First we need to find out which type of hash we are dealing with. Therefore, we use the tool _hash-identifier_.
 
 ![image](https://user-images.githubusercontent.com/43524744/73989235-72740a80-4945-11ea-9220-72580e9594d7.png)
 
@@ -139,7 +139,7 @@ We now got the webmin's password in plain text.
 
 ### Attack and Exploit - Privilege Escalation
 
-Using the obtained credentials, we can try to connect to SSH (we now that the service is open from the Nmap scan).
+Using the obtained credentials, we can try connect to SSH (we now that the service is open from the Nmap scan).
 
 ![image](https://user-images.githubusercontent.com/43524744/73989603-a69bfb00-4946-11ea-8a80-c4d0e02a1262.png)
 
