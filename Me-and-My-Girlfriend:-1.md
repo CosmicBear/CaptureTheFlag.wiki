@@ -6,7 +6,7 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/me-and-my-gi
 
 ### Phases
 
-
+[Information Gathering - Initial Scans]()
 
 ## Let the hacking begin
 
@@ -16,3 +16,47 @@ The first step is as always to identify your target. Use your favourite tool/met
 <br>
 
 ### Information Gathering - Initial Scans
+
+As always, starting with a Nmap scan and outputting the result to a file for quick review later. Note that we have made an entry (mygf.local) in the local hosts file referring to the target machine.
+
+![image](https://user-images.githubusercontent.com/43524744/74389169-ac3d8900-4dfd-11ea-9395-6fdd824f10a2.png)
+
+```
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   1024 57:e1:56:58:46:04:33:56:3d:c3:4b:a7:93:ee:23:16 (DSA)
+|   2048 3b:26:4d:e4:a0:3b:f8:75:d9:6e:15:55:82:8c:71:97 (RSA)
+|   256 8f:48:97:9b:55:11:5b:f1:6c:1d:b3:4a:bc:36:bd:b0 (ECDSA)
+|_  256 d0:c3:02:a1:c4:c2:a8:ac:3b:84:ae:8f:e5:79:66:76 (ED25519)
+80/tcp open  http    Apache httpd 2.4.7 ((Ubuntu))
+|_http-server-header: Apache/2.4.7 (Ubuntu)
+|_http-title: Site doesn't have a title (text/html).
+MAC Address: 98:01:A7:9B:37:67 (Apple)
+Device type: general purpose
+Running: Linux 3.X|4.X
+OS CPE: cpe:/o:linux:linux_kernel:3 cpe:/o:linux:linux_kernel:4
+OS details: Linux 3.2 - 4.9
+Network Distance: 1 hop
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+```
+
+When discovering port 80 is open, we can run a Nikto scan to hopefully get some useful information.
+
+![image](https://user-images.githubusercontent.com/43524744/74389517-b3b16200-4dfe-11ea-953e-abb5d9eb1cfa.png)
+
+```
++ GET Retrieved x-powered-by header: PHP/5.5.9-1ubuntu4.29
++ GET The anti-clickjacking X-Frame-Options header is not present.
++ GET The X-XSS-Protection header is not defined. This header can hint to the user agent to protect against some forms of XSS
++ GET The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type
++ GET Entry '/heyhoo.txt' in robots.txt returned a non-forbidden or redirect HTTP code (200)
++ GET "robots.txt" contains 1 entry which should be manually viewed.
++ HEAD Apache/2.4.7 appears to be outdated (current is at least Apache/2.4.37). Apache 2.2.34 is the EOL for the 2.x branch.
++ ROEIQQCF Web Server returns a valid response with junk HTTP methods, this may cause false positives.
++ OSVDB-3268: GET /config/: Directory indexing found.
++ GET /config/: Configuration information may be available remotely.
++ OSVDB-3268: GET /misc/: Directory indexing found.
++ OSVDB-3092: GET /misc/: This might be interesting...
++ OSVDB-3233: GET /icons/README: Apache default file found.
+```
