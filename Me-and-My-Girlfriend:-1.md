@@ -6,7 +6,8 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/me-and-my-gi
 
 ### Phases
 
-[Information Gathering - Initial Scans]()
+[Information Gathering - Initial Scans]()  
+[Web Application Content Enumeration - Manual Browsing]()
 
 ## Let the hacking begin
 
@@ -60,3 +61,23 @@ When discovering port 80 is open, we can run a Nikto scan to hopefully get some 
 + OSVDB-3092: GET /misc/: This might be interesting...
 + OSVDB-3233: GET /icons/README: Apache default file found.
 ```
+
+<br>
+
+### Web Application Content Enumeration - Manual Browsing
+
+Navigating to the website does not give us much - _"Who are you? Hacker?"_ - oh yes we are!
+
+![image](https://user-images.githubusercontent.com/43524744/74389849-ddb75400-4dff-11ea-9ba8-66cbf195610b.png)
+
+Checking the source code gives us, however, a very interesting hint.
+
+![image](https://user-images.githubusercontent.com/43524744/74389857-e27c0800-4dff-11ea-98a7-fc5b9d966fc3.png)
+
+Now using the X-Forwarded-For Header add-on for Firefox to spoof the IP 127.0.0.1
+
+![image](https://user-images.githubusercontent.com/43524744/74389865-e60f8f00-4dff-11ea-9630-9709172cfbb4.png)
+
+shows us the actual website of Ceban Corp.
+
+![image](https://user-images.githubusercontent.com/43524744/74389873-e9a31600-4dff-11ea-9165-b3e1b0f7778d.png)
