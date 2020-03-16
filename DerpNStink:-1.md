@@ -17,3 +17,5 @@ The first step is as always to identify your target. Use your favourite tool/met
 <br>
 
 ### Information Gathering - Initial Scans
+
+Coming soon...
