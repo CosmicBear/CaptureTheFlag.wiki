@@ -7,7 +7,13 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/me-and-my-gi
 ### Phases
 
 [Information Gathering - Initial Scans]()  
-[Web Application Content Enumeration - Manual Browsing]()
+[Web Application Content Enumeration - Manual Browsing]() 
+[Web Application Content Enumeration - Registration]() 
+[Vulnerability Identification - Url parameter]() 
+[Attack and Exploit - Insecure Direct Object Reference (IDOR)]() 
+[File System Enumeration - Find the first Flag]() 
+[Attack and Exploit - Privilege Escalation]() 
+[File System Enumeration - Find the Last Flag]()
 
 ## Let the hacking begin
 
