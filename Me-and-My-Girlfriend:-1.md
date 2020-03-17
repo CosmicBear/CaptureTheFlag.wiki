@@ -81,3 +81,98 @@ Now using the X-Forwarded-For Header add-on for Firefox to spoof the IP 127.0.0.
 shows us the actual website of Ceban Corp.
 
 ![image](https://user-images.githubusercontent.com/43524744/74389873-e9a31600-4dff-11ea-9165-b3e1b0f7778d.png)
+
+<br>
+
+### Web Application Content Enumeration - Registration
+
+Going to the registration page, we try create an user
+
+![image](https://user-images.githubusercontent.com/43524744/76900259-626a1780-686f-11ea-9fdb-9a197d16b766.png)
+
+and now logging in as that new user.
+
+![image](https://user-images.githubusercontent.com/43524744/76900330-82014000-686f-11ea-9f62-ca561f673c30.png)
+
+We immediately land on a dashboard page.
+
+![image](https://user-images.githubusercontent.com/43524744/76900394-a3622c00-686f-11ea-875c-a216237cfa2a.png)
+
+<br>
+
+### Vulnerability Identification - Url parameter
+
+When going to the Profile page, we notice the url parameter _user_id_ is interesting because it could be vulnerable to Insecure Direct Object Reference (IDOR).
+
+![image](https://user-images.githubusercontent.com/43524744/76900574-fc31c480-686f-11ea-9ed2-5d88ca30eb14.png)
+
+We can test by inserting another number into the _user_id_ parameter e.g. 1.
+
+![image](https://user-images.githubusercontent.com/43524744/76900686-356a3480-6870-11ea-86cc-fbb1fb902e71.png)
+
+As expected, we got access to another users profile information.
+
+<br>
+
+### Attack and Exploit - Insecure Direct Object Reference (IDOR)
+
+Now that we found a vulnerability and have access to the profiles of another users. Let us make the password field plain text and start collecting passwords.
+
+![image](https://user-images.githubusercontent.com/43524744/76901233-39e31d00-6871-11ea-8bf9-39805fce002f.png)
+
+![image](https://user-images.githubusercontent.com/43524744/76901259-45cedf00-6871-11ea-9907-e5fb31cbf280.png)
+
+We started by using user_id = 1 and since our own user has user_id = 12 - we are going through 1-12.
+In total it gives us 6 user credentials
+
+* eweuhtandingan:skuyatuh
+* aingmaung:qwerty!!!
+* sundatea:indONEsia
+* sedihaingmah:cedihhihihi
+* alice:4lic3
+* abdikasepak:dorrrrr
+
+<br>
+
+### File System Enumeration - Find the first Flag
+
+After exploiting IDOR, we can try connecting to SSH using the gathered credentials. We know from the Nmap scan that port 22 is indeed open. Since the scenario of this CTF involves Bob and Alice and we gathered credentials for an user called Alice - we start by that user.
+
+![image](https://user-images.githubusercontent.com/43524744/76902360-369c6100-6872-11ea-92bb-e7cd79e3bb5a.png)
+
+As expected, we are now logged in as Alice.
+By showing the content of the home folder, we find a hidden folder called _.my_secret_.
+
+![image](https://user-images.githubusercontent.com/43524744/76902423-57fd4d00-6872-11ea-96cb-f30bee717ec8.png)
+
+Going into the folder, we find the first flag and a secret message/note. The message/note is not really useful but just a part of the scenario.
+
+![image](https://user-images.githubusercontent.com/43524744/76902456-6a778680-6872-11ea-9cfc-9d1fa0591067.png)
+
+![image](https://user-images.githubusercontent.com/43524744/76902511-867b2800-6872-11ea-870d-de3c26ff9899.png)
+
+<br>
+
+### Attack and Exploit - Privilege Escalation
+
+Now that we found the first flag, we need to find the second and last flag. This is properly done through privilege escalation to root. We start by trying a simple approach - listing the commands which the user, Alice, can run as root.
+
+![image](https://user-images.githubusercontent.com/43524744/76902695-ed004600-6872-11ea-9ae6-ae45d78305b2.png)
+
+We can now see that Alice can run _/usr/bin/php_ as root - meaning we should be able to run php commands/scripts as root. First let us try to see if we can run a simple command both as user and as root.
+
+![image](https://user-images.githubusercontent.com/43524744/76902777-1b7e2100-6873-11ea-85ab-2be11fe4db96.png)
+
+This confirms that we now can run arbitrary commands as root.
+
+<br>
+
+### File System Enumeration - Find the Last Flag
+
+Now let us try to list the content of the root's folder (just a lucky guess). We can see that there is a interesting file called _flag2.txt_.
+
+![image](https://user-images.githubusercontent.com/43524744/76902966-6d26ab80-6873-11ea-9910-28c508c47b56.png)
+
+By displaying the content of the file, we see that we now got the second and last flag and successfully completed the CTF.
+
+![image](https://user-images.githubusercontent.com/43524744/76902982-76b01380-6873-11ea-8b07-22b335063782.png)
