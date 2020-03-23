@@ -154,7 +154,7 @@ Nothing interesting here either. By looking around, we can see it is a Wordpress
 
 ### Web Application Content Enumeration - Password Guessing and Wordpress Admin
 
-Let us see what happens if we use some common default credentials. After some tries, we successfully login.
+Let us see what happens if we use some common default credentials. After some tries, we successfully login by using admin:admin.
 
 ![image](https://user-images.githubusercontent.com/43524744/77338392-b017d180-6d00-11ea-8034-13de1ba537d4.png)
 
