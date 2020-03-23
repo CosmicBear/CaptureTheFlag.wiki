@@ -8,7 +8,7 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/derpnstink-1
 
 [Information Gathering - Initial Scans]()  
 [Web Application Content Enumeration - Manual Browsing]()  
-[Web Application Content Enumeration - Password Guessing and Wordpress Admin]()  
+[Web Application Content Enumeration - Wordpress Admin]()  
 [Attack and Exploit - Local File Inclusion (LFI)]()  
 [File System Enumeration - Locate Useful Credrentials]()  
 [Attack and Exploit - Privilege Escalation]()  
@@ -163,7 +163,7 @@ Nothing interesting here either. By looking around, we can see it is a Wordpress
 
 <br>
 
-### Web Application Content Enumeration - Password Guessing and Wordpress Admin
+### Web Application Content Enumeration - Wordpress Admin
 
 Let us see what happens if we use some common default credentials. After some tries, we successfully login by using admin:admin.
 
