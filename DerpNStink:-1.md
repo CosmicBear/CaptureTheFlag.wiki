@@ -7,7 +7,15 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/derpnstink-1
 ### Phases
 
 [Information Gathering - Initial Scans]()  
-[Web Application Content Enumeration - Manual Browsing]()
+[Web Application Content Enumeration - Manual Browsing]()  
+[Web Application Content Enumeration - Password Guessing and Wordpress Admin]()  
+[Attack and Exploit - Local File Inclusion (LFI)]()  
+[File System Enumeration - Locate Useful Credrentials]()  
+[Attack and Exploit - Privilege Escalation]()  
+[Web Application Content Enumeration - Wordpress Unclestinky]()  
+[Attack and Exploit - Crack Password Hash]()  
+[File System Enumeration - FTP]()  
+[File System Enumeration - Find the Next Piece]()
 
 ## Let the hacking begin
 
@@ -161,3 +169,142 @@ Let us see what happens if we use some common default credentials. After some tr
 In the Slideshow section, we can see the picture used in the slideshow element on the weblog page. Maybe it is vulnerable to Local File Inclusion (LFI).
 
 ![image](https://user-images.githubusercontent.com/43524744/77338499-d50c4480-6d00-11ea-92b2-d753b9e55d64.png)
+
+<br>
+
+### Attack and Exploit - Local File Inclusion (LFI)
+
+Now that we found a vulnerability, let us exploit it to get a reverse meterpreter shell. Starting by generating the payload as a .php file using msfvenom.
+
+![image](https://user-images.githubusercontent.com/43524744/77345581-333e2500-6d0b-11ea-9f1d-169f1740857e.png)
+
+Next, setting up the listener in Metasploit.
+
+![image](https://user-images.githubusercontent.com/43524744/77345819-8d3eea80-6d0b-11ea-8b74-c2c3f2b68ed7.png)
+
+Now upload the generated payload to the slideshow.
+
+![image](https://user-images.githubusercontent.com/43524744/77345884-a2b41480-6d0b-11ea-84e5-be12a8ad022c.png)
+
+Lastly, navigate to the uploaded file and trigger the exploit
+
+![image](https://user-images.githubusercontent.com/43524744/77345956-c8411e00-6d0b-11ea-9735-047614cc42d1.png)
+
+and now we have a foothold into the target machine.
+
+![image](https://user-images.githubusercontent.com/43524744/77345976-cecf9580-6d0b-11ea-82ed-608994a03e5f.png)
+
+<br>
+
+### File System Enumeration - Locate Useful Credrentials
+
+After getting foothold into the target machine, we start investigating the files and folders on the system.
+Because we know the website is running Wordpress, we will start by looking for the wp-config.php file to get the connection credentials to the underlying database.
+
+![image](https://user-images.githubusercontent.com/43524744/77346388-8d8bb580-6d0c-11ea-8974-09800f0d0369.png)
+
+![image](https://user-images.githubusercontent.com/43524744/77346405-93819680-6d0c-11ea-98fc-8f4f09300aa8.png)
+
+We now have the credentials to login to the mysql database.
+
+<br>
+
+### Attack and Exploit - Privilege Escalation
+
+Now dropping into a shell from the Meterpreter session and connect to the database using the collected credentials. First we need to see which tables exists
+
+![image](https://user-images.githubusercontent.com/43524744/77346892-54a01080-6d0d-11ea-8c88-ef0abc37f9c0.png)
+
+and then show the content of the wp_users table.
+
+![image](https://user-images.githubusercontent.com/43524744/77347233-e6a81900-6d0d-11ea-8425-d8eefbcb8a63.png)
+
+After spending some time on cracking unclestinky's password without success, we just update his password to the admin's password we already know.
+
+![image](https://user-images.githubusercontent.com/43524744/77347438-3ab2fd80-6d0e-11ea-9c53-7538b0151139.png)
+
+and then confirm the password hashes are identical.
+
+![image](https://user-images.githubusercontent.com/43524744/77347449-41da0b80-6d0e-11ea-9539-fe2b63974f5e.png)
+
+<br>
+
+### Web Application Content Enumeration - Wordpress Unclestinky
+
+After updating unclestinky's password, we use it on the Wordpress login page and we get access as unclestinky.
+
+![image](https://user-images.githubusercontent.com/43524744/77347781-bf9e1700-6d0e-11ea-86a6-16785b74f717.png)
+
+We immediately spot the second flag in the Drafts section
+
+![image](https://user-images.githubusercontent.com/43524744/77347820-cdec3300-6d0e-11ea-96a7-0664f0924103.png)
+
+We take a look around but there is nothing interesting.
+
+<br>
+
+### Attack and Exploit - Crack Password Hash
+
+Going into the mysql database again. This time not wordpress but let us see which other databases there are.
+
+![image](https://user-images.githubusercontent.com/43524744/77349065-d7769a80-6d10-11ea-85f9-c2b01a90a80a.png)
+
+Let us choose mysql and see which tables is available.
+
+![image](https://user-images.githubusercontent.com/43524744/77349125-ee1cf180-6d10-11ea-9583-8df14e008eeb.png)
+
+Now show the content of the user table
+
+![image](https://user-images.githubusercontent.com/43524744/77349199-0725a280-6d11-11ea-86d4-c190060db144.png)
+
+We have found the password hash for unclestinky. Let us crack it. Going to crackstation.net.
+
+![image](https://user-images.githubusercontent.com/43524744/77349324-3dfbb880-6d11-11ea-92c2-e64c51feec2b.png)
+
+It cracks the password for us.
+
+<br>
+
+### File System Enumeration - FTP
+
+After cracking stinky's password, we know SSH is available on port 22, so we try connecting.
+
+![image](https://user-images.githubusercontent.com/43524744/77349580-9b900500-6d11-11ea-99bc-76a964882ffd.png)
+
+However, we cannot connect because we need a private key not a password.
+After our SSH atempt failed, we also know that FTP is available on port 21. Let us try that instead.
+
+![image](https://user-images.githubusercontent.com/43524744/77349747-df830a00-6d11-11ea-9e39-faf645f0071d.png)
+
+![image](https://user-images.githubusercontent.com/43524744/77349783-ea3d9f00-6d11-11ea-984e-1e52627c5cc1.png)
+
+and we are in. By just looking around, we locate a private SSH key in a text file. We need that.
+
+![image](https://user-images.githubusercontent.com/43524744/77349877-10633f00-6d12-11ea-865b-b3370b390cbc.png)
+
+<br>
+
+### File System Enumeration - Find the Next Piece
+
+After copying the SSH key on FTP, we can now create a file containing the private SSH key.
+
+![image](https://user-images.githubusercontent.com/43524744/77350026-4c969f80-6d12-11ea-9347-a03169f261a2.png)
+
+Then we need to change permissons on the file.
+
+![image](https://user-images.githubusercontent.com/43524744/77350085-620bc980-6d12-11ea-80aa-cc06832d6d26.png)
+
+Now we try connecting again but this time with the key instead of the password
+
+![image](https://user-images.githubusercontent.com/43524744/77350170-7a7be400-6d12-11ea-8487-fc9651066b6c.png)
+
+and _baam_ - we are in.
+Now let us see if we can find some interesting information.
+
+![image](https://user-images.githubusercontent.com/43524744/77350556-11e13700-6d13-11ea-852e-7253a0b5d723.png)
+
+We find the third flag.
+
+Going to the Documents folder, we find a .pcap file.
+
+![image](https://user-images.githubusercontent.com/43524744/77350634-30dfc900-6d13-11ea-84cc-dbaccc0ea8eb.png)
