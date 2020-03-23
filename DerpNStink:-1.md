@@ -15,7 +15,10 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/derpnstink-1
 [Web Application Content Enumeration - Wordpress Unclestinky]()  
 [Attack and Exploit - Crack Password Hash]()  
 [File System Enumeration - FTP]()  
-[File System Enumeration - Find the Next Piece]()
+[File System Enumeration - Find the Next Piece]()  
+[File System Enumeration - Analyse Pcap File]()  
+[Attack and Exploit - Privilege Escalation]()  
+[File System Enumeration - Find the Last Flag]()
 
 ## Let the hacking begin
 
@@ -308,3 +311,59 @@ We find the third flag.
 Going to the Documents folder, we find a .pcap file.
 
 ![image](https://user-images.githubusercontent.com/43524744/77350634-30dfc900-6d13-11ea-84cc-dbaccc0ea8eb.png)
+
+<br>
+
+### File System Enumeration - Analyse Pcap File
+
+Let us analyse the pcap file we found on stinky's account using Wireshark.
+
+On the FTP server, we also noticed an interesting text file containing messages about resetting a password and doing a packet capture.
+
+![image](https://user-images.githubusercontent.com/43524744/77351423-1f4af100-6d14-11ea-8d7b-d87628ce58ad.png)
+
+So based on the messages above, we want to look for http traffic (post requests) using the filter.
+
+![image](https://user-images.githubusercontent.com/43524744/77351717-88caff80-6d14-11ea-8b3a-404f766ff406.png)
+
+After looking at the different requests, we see this entry - a post request at /weblog/wp-login.php.
+By following the tcp stream, we can analyse the content of the request further.
+
+![image](https://user-images.githubusercontent.com/43524744/77351902-c6c82380-6d14-11ea-9392-d1b1b162f9f1.png)
+
+Now we can see a login atempt with mrderp:derpderpderpderpderpderpderp. Now we got mrderp's password.
+
+<br>
+
+### Attack and Exploit - Privilege Escalation
+
+After we retreived mrderp's password, we try connecting to SSH on port 22.
+
+![image](https://user-images.githubusercontent.com/43524744/77352294-5b328600-6d15-11ea-9092-e97a21878969.png)
+
+and now we are in. We are looking for flags but found none.
+Then we want to escalate privileges to root. Let us see which commands mrderp can run as root.
+
+![image](https://user-images.githubusercontent.com/43524744/77352439-92089c00-6d15-11ea-99f9-2922e567c632.png)
+
+We can see that mrderp can execute a script starting with _derpy_ located in _/home/mrderp/binaries/_ as root. Let us create the folder and then the script called _derpy.sh_.
+
+![image](https://user-images.githubusercontent.com/43524744/77352604-d09e5680-6d15-11ea-8bfe-51d0202615db.png)
+
+![image](https://user-images.githubusercontent.com/43524744/77352753-0e02e400-6d16-11ea-91e4-77e3bd32ef05.png)
+
+The script only contains _/bin/bash_. We need to make sure to change the permissions to allow execution
+
+![image](https://user-images.githubusercontent.com/43524744/77352800-283cc200-6d16-11ea-80d3-1ce091b17b02.png)
+
+and baam - now we are root.
+
+<br>
+
+### File System Enumeration - Find the Last Flag
+
+Lastly, we need to find the fourth and last flag. Looking in the _/root/Desktop_ folder.
+
+![image](https://user-images.githubusercontent.com/43524744/77353000-91243a00-6d16-11ea-9c12-79750c2d4c2a.png)
+
+We found it and finished the CTF.
