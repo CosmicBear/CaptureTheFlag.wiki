@@ -9,7 +9,8 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/vulnuni-101,
 [Information Gathering - Initial Scans]()  
 [Web Application Content Enumeration - Manual Browsing]()  
 [Vulnerability Identification - SQL Injection]()  
-[Attack and Exploit - SQL Injection (SQLI)]()
+[Attack and Exploit - SQL Injection (SQLI)]()  
+[Vulnerability Identification - File Upload]()
 
 ## Let the hacking begin
 
@@ -134,3 +135,54 @@ Next we want to dump some usernames and passwords in the user table.
 ![image](https://user-images.githubusercontent.com/43524744/78410657-fad7fa00-75da-11ea-98b0-dd7c5c503259.png)
 
 We got the usernames and passwords - even in plain text.
+
+<br>
+
+### Vulnerability Identification - File Upload
+
+While researching on vulnerabilities, we discovered another SQL injection. However, in the description there are multiple vulnerabilities mentioned.
+
+![image](https://user-images.githubusercontent.com/43524744/78411919-776cd780-75df-11ea-9b0c-b31c3484f73a.png)
+
+Especially this one is interesting. We can hopefully exploit it to upload a .php file to get a foothold into the target.
+
+![image](https://user-images.githubusercontent.com/43524744/78411927-805da900-75df-11ea-9901-bd41cf013806.png)
+
+It requires a student account to use this exploit so we need to try the account credentials obtained through the SQL injection. Hopefully we can find a student account.  
+Logging in as _perez.s_ (she is a student), we can see that she is enrolled in a course called INFOSEC100.
+
+![image](https://user-images.githubusercontent.com/43524744/78412163-59ec3d80-75e0-11ea-964a-8ccbe2aa47b6.png)
+
+Going to that course.
+
+![image](https://user-images.githubusercontent.com/43524744/78412169-66709600-75e0-11ea-9a93-104473c1bbf7.png)
+
+And then going to “Student Papers”.
+
+![image](https://user-images.githubusercontent.com/43524744/78412185-76887580-75e0-11ea-8598-935b20315248.png)
+
+And then click on the assignment.
+
+![image](https://user-images.githubusercontent.com/43524744/78412199-856f2800-75e0-11ea-8d37-33c8615f86ea.png)
+
+Now we found a place where we can upload files.  
+In the exploit description, it is mentioned that to bypass the php input filter, we need to rename the file to .PhP or .php3.  
+Let us try it. Renaming a sample file to check if the target is indeed vulnerable.
+
+![image](https://user-images.githubusercontent.com/43524744/78412288-cd8e4a80-75e0-11ea-99b4-8a5ff221a9f3.png)
+
+and then upload it.
+
+![image](https://user-images.githubusercontent.com/43524744/78412305-d5e68580-75e0-11ea-9828-70804150c1a6.png)
+
+![image](https://user-images.githubusercontent.com/43524744/78412314-e26ade00-75e0-11ea-8559-ef74878ab26d.png)
+
+Now we need to navigate to _/courses/[course name]/work/_, then click on the folder and click on the file.
+
+![image](https://user-images.githubusercontent.com/43524744/78412340-fc0c2580-75e0-11ea-97e2-ebb77854e96e.png)
+
+![image](https://user-images.githubusercontent.com/43524744/78412352-04646080-75e1-11ea-9a1c-90e1e63d84ef.png)
+
+![image](https://user-images.githubusercontent.com/43524744/78412357-0c240500-75e1-11ea-98c6-d7d6a374d2e0.png)
+
+Now we can confirm that the target is vulnerable.
