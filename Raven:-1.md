@@ -12,7 +12,10 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/raven-1,256/
 [File System Enumeration - Find the Second Flag and Locate Useful Credentials]()  
 [Database Enumeration - Locate Useful Information]()  
 [Attack and Exploit - Privilege Escalation]()  
-[Web Application Content Enumeration - Wordpress Michael]()
+[Web Application Content Enumeration - Wordpress Michael]()  
+[Attack and Exploit - Crack Password Hash]()  
+[Attack and Exploit - Privilege Escalation]()  
+[File System Enumeration - Find the Last Flag]()
 
 ## Let the hacking begin
 
@@ -249,7 +252,7 @@ Now selecting all the content from _wp_users_.
 
 ### Attack and Exploit - Privilege Escalation
 
-After trying to decrypt the password hashes found in the _wp_users_ table without success, we can tweak it a little by updating Michael's password to a password we already know.
+After trying to decrypt the password hash found in the _wp_users_ table without success, we can tweak it a little by updating Michael's password to a password we already know.
 
 Using Google we found a website where we can generate a Wordpress md5 password hash from a string. So let us use the password - _password_.
 
@@ -267,3 +270,57 @@ Verifying the SQL query worked.
 
 ### Web Application Content Enumeration - Wordpress Michael
 
+After we updated Michael's password, let us use it.
+
+![image](https://user-images.githubusercontent.com/43524744/78408750-f1985e80-75d5-11ea-8c19-99570cafe3d8.png)
+
+And we are in.
+
+We immediately discover the third flag under the _Drafts_ section.
+
+![image](https://user-images.githubusercontent.com/43524744/78408793-096fe280-75d6-11ea-9cd7-bba1d6f42d62.png)
+
+<br>
+
+### Attack and Exploit - Crack Password Hash
+
+We was unable to crack Micheal's password but let us try to crack Steven's using John the Ripper.
+First we need to create a text file with Steven's hashed password obtained in the _wp_users_ table.
+
+![image](https://user-images.githubusercontent.com/43524744/78408961-75524b00-75d6-11ea-9f9a-84924aec3152.png)
+
+Then we run John the Ripper.
+
+![image](https://user-images.githubusercontent.com/43524744/78408987-8307d080-75d6-11ea-918d-8d205cb3f4f5.png)
+
+After some time, we retrieved the password.
+
+![image](https://user-images.githubusercontent.com/43524744/78408998-9155ec80-75d6-11ea-8a0b-1ba1fa0f4f1d.png)
+
+<br>
+
+### Attack and Exploit - Privilege Escalation
+
+After cracking Steven's password, we try use it on SSH on port 22 and successfully got in.
+
+![image](https://user-images.githubusercontent.com/43524744/78409124-e1cd4a00-75d6-11ea-89a5-85a7aa3487c5.png)
+
+Now we want to escalate privileges to root. We do that by running the command _sudo -l_ to see if we can leverage something.
+
+![image](https://user-images.githubusercontent.com/43524744/78409227-1e994100-75d7-11ea-8561-0dabe30d5cc7.png)
+
+So we can run python as root. Let us run a command which makes us root.
+
+![image](https://user-images.githubusercontent.com/43524744/78409287-3d97d300-75d7-11ea-9aad-eb241ec82989.png)
+
+and baam - we are now root.
+
+<br>
+
+### File System Enumeration - Find the Last Flag
+
+Let us locate the last flag.
+
+![image](https://user-images.githubusercontent.com/43524744/78409306-54d6c080-75d7-11ea-8133-ccf501fc44ff.png)
+
+We found it and finished the machine.
