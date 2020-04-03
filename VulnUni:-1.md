@@ -132,3 +132,5 @@ Next we want to dump some usernames and passwords in the user table.
 ![image](https://user-images.githubusercontent.com/43524744/78410647-f4e21900-75da-11ea-89c9-7f65febac451.png)
 
 ![image](https://user-images.githubusercontent.com/43524744/78410657-fad7fa00-75da-11ea-98b0-dd7c5c503259.png)
+
+We got the usernames and passwords - even in plain text.
