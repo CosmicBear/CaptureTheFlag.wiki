@@ -6,12 +6,12 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/jis-ctf-vuln
 
 ### Phases
 
-[Information Gathering - Initial Scans](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#information-gathering---initial-scans)  
-[Web Application Content Enumeration - Manual Browsing](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#web-application-content-enumeration---manual-browsing)  
-[Web Application Functionality Enumeration - Uploading Files](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#web-application-functionality-enumeration---uploading-files)  
-[Attack and Exploit - Local File Inclusion (LFI)](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#attack-and-exploit---local-file-inclusion-lfi)  
-[File System Enumeration - Find Specific File](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#file-system-enumeration---find-specific-file)  
-[File System Enumeration - Find the Last Flag](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload/_edit#file-system-enumeration---find-the-last-flag)
+[Information Gathering - Initial Scans](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload#information-gathering---initial-scans)  
+[Web Application Content Enumeration - Manual Browsing](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload#web-application-content-enumeration---manual-browsing)  
+[Web Application Functionality Enumeration - Uploading Files](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload#web-application-functionality-enumeration---uploading-files)  
+[Attack and Exploit - Local File Inclusion (LFI)](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload#attack-and-exploit---local-file-inclusion-lfi)  
+[File System Enumeration - Find Specific File](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload#file-system-enumeration---find-specific-file)  
+[File System Enumeration - Find the Last Flag](https://github.com/CosmicBear/CaptureTheFlag/wiki/JIS-CTF-VulnUpload#file-system-enumeration---find-the-last-flag)
 
 ## Let the hacking begin
 
