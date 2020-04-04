@@ -10,7 +10,11 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/vulnuni-101,
 [Web Application Content Enumeration - Manual Browsing]()  
 [Vulnerability Identification - SQL Injection]()  
 [Attack and Exploit - SQL Injection (SQLI)]()  
-[Vulnerability Identification - File Upload]()
+[Vulnerability Identification - File Upload]()  
+[Attack and Exploit - Local File Inclusion (LFI)]()  
+[Vulnerability Identification - Linux Kernel]()  
+[Attack and Exploit - Privilege Escalation]()  
+[File System Enumeration - Find the Last Flag]()
 
 ## Let the hacking begin
 
@@ -186,3 +190,63 @@ Now we need to navigate to _/courses/[course name]/work/_, then click on the fol
 ![image](https://user-images.githubusercontent.com/43524744/78412357-0c240500-75e1-11ea-98c6-d7d6a374d2e0.png)
 
 Now we can confirm that the target is vulnerable.
+
+<br>
+
+### Attack and Exploit - Local File Inclusion (LFI)
+
+After confirming the target is vulnerable, we start by generating the exploit with Meterpreter payload using Msfvenom.
+
+![image](https://user-images.githubusercontent.com/43524744/78458090-d9c7e580-767c-11ea-8a90-98a4ce2282c8.png)
+
+Next we are setting up our listener in Metasploit.
+
+![image](https://user-images.githubusercontent.com/43524744/78458127-0419a300-767d-11ea-9c96-5ee5726ad9dd.png)
+
+Then we upload the file like we did while testing.
+
+![image](https://user-images.githubusercontent.com/43524744/78458136-15fb4600-767d-11ea-9d76-5aad3fff239e.png)
+
+Navigate to the url and then we click on .php3 file.
+
+![image](https://user-images.githubusercontent.com/43524744/78458151-29a6ac80-767d-11ea-9ef0-12013f86421f.png)
+
+and baam - now we got a foothold into the machine.
+
+![image](https://user-images.githubusercontent.com/43524744/78458173-3d521300-767d-11ea-8085-076453db606e.png)
+
+<br>
+
+### Vulnerability Identification - Linux Kernel
+
+From the Meterpreter session, we drop into a shell and to further enumerate the target, we use _uname -a_ to find the kernel version.
+
+![image](https://user-images.githubusercontent.com/43524744/78458241-d7b25680-767d-11ea-969a-e58c5108eb1b.png)
+
+After some time searching on Google, we find an exploit [CVE-2016-5195](https://www.exploit-db.com/exploits/40616) aka Dirty Cow. We download the exploit from the website.
+
+![image](https://user-images.githubusercontent.com/43524744/78458265-08928b80-767e-11ea-8a55-9bfbad44a50b.png)
+
+<br>
+
+### Attack and Exploit - Privilege Escalation
+
+After downloading the exploit, we need to transfer the exploit to the target using our Meterpreter session.
+
+![image](https://user-images.githubusercontent.com/43524744/78458304-48597300-767e-11ea-8f32-57aacfcb3cdc.png)
+
+Next, we need to compile the exploit and then run it. So we drop into shell again.
+
+![image](https://user-images.githubusercontent.com/43524744/78458309-5d360680-767e-11ea-9283-1ad85318af91.png)
+
+and baam - we are root.
+
+<br>
+
+### File System Enumeration - Find the Last Flag
+
+Now we need to find the last flag. Going to the _/root/_ folder.
+
+![image](https://user-images.githubusercontent.com/43524744/78458347-9b332a80-767e-11ea-8174-e95c1bb8adab.png)
+
+We found it and finished the CTF.
