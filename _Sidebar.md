@@ -1,5 +1,7 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [Lame](https://github.com/CosmicBear/CaptureTheFlag/wiki/Lame)
+* [Blue](https://github.com/CosmicBear/CaptureTheFlag/wiki/Blue)
 * [Devel](https://github.com/CosmicBear/CaptureTheFlag/wiki/Devel)
 * [Legacy](https://github.com/CosmicBear/CaptureTheFlag/wiki/Legacy)
 * [HA: Joker](https://github.com/CosmicBear/CaptureTheFlag/wiki/HA:-Joker)
