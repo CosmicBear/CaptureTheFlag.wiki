@@ -1,5 +1,6 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [Devel](https://github.com/CosmicBear/CaptureTheFlag/wiki/Devel)
 * [Legacy](https://github.com/CosmicBear/CaptureTheFlag/wiki/Legacy)
 * [HA: Joker](https://github.com/CosmicBear/CaptureTheFlag/wiki/HA:-Joker)
 * [VulnUni: 1](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnUni:-1)
