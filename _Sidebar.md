@@ -1,5 +1,8 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [OpenAdmin](https://github.com/CosmicBear/CaptureTheFlag/wiki/OpenAdmin)
+* [Traverxec](https://github.com/CosmicBear/CaptureTheFlag/wiki/Traverxec)
+* [Jerry](https://github.com/CosmicBear/CaptureTheFlag/wiki/Jerry)
 * [Lame](https://github.com/CosmicBear/CaptureTheFlag/wiki/Lame)
 * [Blue](https://github.com/CosmicBear/CaptureTheFlag/wiki/Blue)
 * [Devel](https://github.com/CosmicBear/CaptureTheFlag/wiki/Devel)
