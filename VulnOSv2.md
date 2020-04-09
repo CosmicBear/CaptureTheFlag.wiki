@@ -6,13 +6,13 @@ The machine can be found at [VulnHub](https://www.vulnhub.com/entry/vulnos-2,147
 
 ### Phases
 
-[Information Gathering - Initial Scans](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#information-gathering---initial-scans)  
-[Web Application Content Enumeration - Manual Browsing](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#web-application-content-enumeration---manual-browsing)  
-[Vulnerability Identification - OpenDocMan](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#vulnerability-identification---opendocman)  
-[Attack and Exploit - SQL Injection (SQLI) and Database Enumeration](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#attack-and-exploit---sql-injection-sqli-and-database-enumeration)  
-[Attack and Exploit - Crack Password Hash](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#attack-and-exploit---crack-password-hash)  
-[Attack and Exploit - Privilege Escalation](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#attack-and-exploit---privilege-escalation)  
-[File System Enumeration - Find the Flag](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2/_edit#file-system-enumeration---find-the-flag)
+[Information Gathering - Initial Scans](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2#information-gathering---initial-scans)  
+[Web Application Content Enumeration - Manual Browsing](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2#web-application-content-enumeration---manual-browsing)  
+[Vulnerability Identification - OpenDocMan](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2#vulnerability-identification---opendocman)  
+[Attack and Exploit - SQL Injection (SQLI) and Database Enumeration](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2#attack-and-exploit---sql-injection-sqli-and-database-enumeration)  
+[Attack and Exploit - Crack Password Hash](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2#attack-and-exploit---crack-password-hash)  
+[Attack and Exploit - Privilege Escalation](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2#attack-and-exploit---privilege-escalation)  
+[File System Enumeration - Find the Flag](https://github.com/CosmicBear/CaptureTheFlag/wiki/VulnOSv2#file-system-enumeration---find-the-flag)
 
 ## Let the hacking begin
 
