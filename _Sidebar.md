@@ -1,5 +1,6 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [Bashed](https://github.com/CosmicBear/CaptureTheFlag/wiki/Bashed)
 * [Nibbles](https://github.com/CosmicBear/CaptureTheFlag/wiki/Nibbles)
 * [Optimum](https://github.com/CosmicBear/CaptureTheFlag/wiki/Optimum)
 * [OpenAdmin](https://github.com/CosmicBear/CaptureTheFlag/wiki/OpenAdmin)
