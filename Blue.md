@@ -9,6 +9,10 @@ The machine can be found at [HackTheBox](https://www.hackthebox.eu)
 ### Phases
 
 [Information Gathering - Initial Scans]()  
+[SMB Enumeration - Shares]()  
+[Vulnerability Identification - SMB]()  
+[Attack and Exploit - Remote Code Execution]()  
+[File System Enumeration - Find User and Root Flag]()
 
 ## Let the hacking begin
 
@@ -69,6 +73,50 @@ Host script results:
 
 <br>
 
-### SMB Enumeration - Connect To Share
+### SMB Enumeration - Shares
 
-Looking at which share exists and then try to connect to Users share - with blank password
+We know that SMB is running at port 139 and 445. Therefore, we want to take a look on which shares exists and then try to connect to the _Users_ share with blank password.
+
+![image](https://user-images.githubusercontent.com/43524744/79223622-b09b1800-7e27-11ea-99fa-13d5742b28d8.png)
+
+We have anonymous access to the _Users_ share.
+
+<br>
+
+### Vulnerability Identification - SMB
+
+Now we run a Nmap vuln script to see if SMB on port 445 is vulnerable to EternalBlue [MS17-010](https://www.exploit-db.com/exploits/42315)
+
+![image](https://user-images.githubusercontent.com/43524744/79224080-872ebc00-7e28-11ea-95ec-366be2c7e76f.png)
+
+And we can see that the target is most likely vulnerable.  
+We can, however, also use a Metasploit auxiliary module to check.
+
+![image](https://user-images.githubusercontent.com/43524744/79224224-b9d8b480-7e28-11ea-8517-6a0982b15895.png)
+
+<br>
+
+### Attack and Exploit - Remote Code Execution
+
+We can use a Metasploit module to exploit EternalBlue which can be found at [rapid7](https://www.rapid7.com/db/modules/exploit/windows/smb/ms17_010_eternalblue).  
+Now we need to setup the exploit and run it.
+
+![image](https://user-images.githubusercontent.com/43524744/79224500-2bb0fe00-7e29-11ea-86b5-defa5de669dc.png)
+
+![image](https://user-images.githubusercontent.com/43524744/79224639-73d02080-7e29-11ea-9d6c-082129dc7219.png)
+
+And baam - we got a foothold into the target even as NT AUTHORITY\SYSTEM.
+
+<br>
+
+### File System Enumeration - Find User and Root Flag
+
+Now we need to find the user and root flag. Starting with the user flag.
+
+![image](https://user-images.githubusercontent.com/43524744/79224856-d32e3080-7e29-11ea-9e5e-2fad7a646a52.png)
+
+And then the root flag.
+
+![image](https://user-images.githubusercontent.com/43524744/79224895-dde8c580-7e29-11ea-86b0-1e1a17d68f6b.png)
+
+We have now successfully completed the box.
