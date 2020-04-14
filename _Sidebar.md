@@ -1,5 +1,7 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [Beep](https://github.com/CosmicBear/CaptureTheFlag/wiki/Beep)
+* [Kioptrix 1](https://github.com/CosmicBear/CaptureTheFlag/wiki/Kioptrix-Level-1)
 * [Bashed](https://github.com/CosmicBear/CaptureTheFlag/wiki/Bashed)
 * [Nibbles](https://github.com/CosmicBear/CaptureTheFlag/wiki/Nibbles)
 * [Optimum](https://github.com/CosmicBear/CaptureTheFlag/wiki/Optimum)
