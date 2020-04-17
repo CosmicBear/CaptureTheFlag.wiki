@@ -1,5 +1,6 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [Mirai](https://github.com/CosmicBear/CaptureTheFlag/wiki/Mirai)
 * [Kioptrix 2](https://github.com/CosmicBear/CaptureTheFlag/wiki/Kioptrix-Level-2)
 * [Beep](https://github.com/CosmicBear/CaptureTheFlag/wiki/Beep)
 * [Kioptrix 1](https://github.com/CosmicBear/CaptureTheFlag/wiki/Kioptrix-Level-1)
