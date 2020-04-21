@@ -1,5 +1,6 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [Poison](https://github.com/CosmicBear/CaptureTheFlag/wiki/Poison)
 * [Sense](https://github.com/CosmicBear/CaptureTheFlag/wiki/Sense)
 * [Shocker](https://github.com/CosmicBear/CaptureTheFlag/wiki/Shocker)
 * [Mirai](https://github.com/CosmicBear/CaptureTheFlag/wiki/Mirai)
