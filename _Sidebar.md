@@ -1,5 +1,6 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [Grandpa](https://github.com/CosmicBear/CaptureTheFlag/wiki/Grandpa)
 * [Granny](https://github.com/CosmicBear/CaptureTheFlag/wiki/Granny)
 * [Arctic](https://github.com/CosmicBear/CaptureTheFlag/wiki/Arctic)
 * [Netmon](https://github.com/CosmicBear/CaptureTheFlag/wiki/Netmon)
