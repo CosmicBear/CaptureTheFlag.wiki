@@ -1,5 +1,6 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [Chatterbox](https://github.com/CosmicBear/CaptureTheFlag/wiki/Chatterbox)
 * [Grandpa](https://github.com/CosmicBear/CaptureTheFlag/wiki/Grandpa)
 * [Granny](https://github.com/CosmicBear/CaptureTheFlag/wiki/Granny)
 * [Arctic](https://github.com/CosmicBear/CaptureTheFlag/wiki/Arctic)
