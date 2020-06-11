@@ -1,5 +1,6 @@
 [Home](https://github.com/CosmicBear/CaptureTheFlag/wiki)
 
+* [SwagShop](https://github.com/CosmicBear/CaptureTheFlag/wiki/SwagShop)
 * [Valentine](https://github.com/CosmicBear/CaptureTheFlag/wiki/Valentine)
 * [Chatterbox](https://github.com/CosmicBear/CaptureTheFlag/wiki/Chatterbox)
 * [Grandpa](https://github.com/CosmicBear/CaptureTheFlag/wiki/Grandpa)
